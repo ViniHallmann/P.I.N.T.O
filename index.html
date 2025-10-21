@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAKE 3D Planet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gl-canvas" width="800" height="600"></canvas>
+
+    <button id="controls-toggle" class="controls-toggle" aria-label="Toggle Controls">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <div id="controls" class="controls-panel">
+    <div class="controls-header">
+      <div class="header-left">
+         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="settings-icon">
+          <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Controles de variáveis</span>
+      </div>
+      <div class="header-right">
+        <button id="controls-close" class="controls-close" aria-label="Close Controls">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M9 3L3 9M3 3l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="controls-content">
+      
+      <div class="control-section">
+        <h4>Geral</h4>
+        <div class="control-group">
+          <label for="octaves">Octaves</label>
+          <input type="range" id="octaves" min="1" max="10" value="4" step="1">
+          <span id="octaves-value">4</span>
+        </div>
+        <div class="control-group">
+          <label for="scale">Scale</label>
+          <input type="range" id="scale" min="0.1" max="5.0" value="1.6" step="0.1">
+          <span id="scale-value">1.6</span>
+        </div>
+        <div class="control-group">
+          <label for="persistence">Persistence</label>
+          <input type="range" id="persistence" min="0.1" max="1.0" value="0.5" step="0.05">
+          <span id="persistence-value">0.50</span>
+        </div>
+        <div class="control-group">
+          <label for="lacunarity">Lacunarity</label>
+          <input type="range" id="lacunarity" min="1.0" max="4.0" value="2.0" step="0.1">
+          <span id="lacunarity-value">2.0</span>
+        </div>
+        <div class="control-group">
+          <label for="noise-zoom">Zoom</label>
+          <input type="range" id="noise-zoom" min="1.0" max="10.0" value="5.0" step="0.1">
+          <span id="noise-zoom-value">5.0</span>
+        </div>
+        <div class="control-group">
+          <label for="noise-resolution">Resolution</label>
+          <input type="range" id="noise-resolution" min="256" max="4096" value="512" step="256">
+          <span id="noise-resolution-value">512</span>
+        </div>
+        <div class="control-group">
+          <label for="seed">Seed</label>
+          <span id="seed-value"></span>
+        </div>
+
+      </div>
+
+      <div class="control-section">
+        <h4>Shaders</h4>
+        <div class="control-group">
+          <label for="light-speed">Light Speed</label>
+          <input type="range" id="light-speed" min="0.0" max="5.0" value="0.0" step="0.1">
+          <span id="light-speed-value">0.0</span>
+        </div>
+        <div class="control-group">
+          <label for="rotation-speed">Rotation Speed</label>
+          <input type="range" id="rotation-speed" min="0.0" max="5.0" value="0.2" step="0.1">
+          <span id="rotation-speed-value">0.2</span>
+        </div>
+        <div class="control-group">
+          <label for="light-angle">Yaw (Horizontal)</label>
+          <input type="range" id="light-angle" min="0" max="360" value="45" step="1">
+          <span id="light-angle-value">45°</span>
+        </div>
+        <div class="control-group">
+          <label for="light-pitch">Pitch (Elevação)</label>
+          <input type="range" id="light-pitch" min="-90" max="90" value="30" step="1">
+          <span id="light-pitch-value">30°</span>
+        </div>
+      </div>
+       
+      <div class="control-section">
+        <h4>Planeta</h4>
+        <div class="control-group">
+          <label for="planet-radius">Radius</label>
+          <input type="range" id="planet-radius" min="0.1" max="1.0" value="0.5" step="0.01">
+          <span id="planet-radius-value">0.50</span>
+        </div>
+        <div class="control-group">
+          <label for="atmosphere-thickness">Atmosphere</label>
+          <input type="range" id="atmosphere-thickness" min="0.0" max="0.5" value="0.05" step="0.01">
+          <span id="atmosphere-thickness-value">0.05</span>
+        </div>
+        <div class="control-group">
+          <label for="water-specular">Water Specular</label>
+          <input type="range" id="water-specular" min="0.0" max="5.0" value="0.8" step="0.1">
+          <span id="water-specular-value">0.8</span>
+        </div>
+        <div class="control-group">
+          <label for="glow-intensity">Glow Intensity</label>
+          <input type="range" id="glow-intensity" min="0.0" max="5.0" value="0.5" step="0.1">
+          <span id="glow-intensity-value">0.5</span>
+        </div>
+        <div class="control-group">
+          <label for="glow-size">Glow Size</label>
+          <input type="range" id="glow-size" min="1.0" max="100.0" value="50.0" step="1.0">
+          <span id="glow-size-value">50.0</span>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h4>Nuvens</h4>
+        <div class="control-group">
+          <label for="cloud-scale">Scale</label>
+          <input type="range" id="cloud-scale" min="0.1" max="5.0" value="2.0" step="0.1">
+          <span id="cloud-scale-value">2.0</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-speed">Speed</label>
+          <input type="range" id="cloud-speed" min="0.0" max="0.5" value="0.1" step="0.01">
+          <span id="cloud-speed-value">0.10</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-threshold">Threshold</label>
+          <input type="range" id="cloud-threshold" min="0.0" max="1.0" value="0.65" step="0.01">
+          <span id="cloud-threshold-value">0.65</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-shadow-intensity">Shadow</label>
+          <input type="range" id="cloud-shadow-intensity" min="0.0" max="1.0" value="0.8" step="0.05">
+          <span id="cloud-shadow-intensity-value">0.80</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-warp-intensity">Warp Intensity</label>
+          <input type="range" id="cloud-warp-intensity" min="0.0" max="1.0" value="0.2" step="0.01">
+          <span id="cloud-warp-intensity-value">0.20</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-warp-speed">Warp Speed</label>
+          <input type="range" id="cloud-warp-speed" min="0.0" max="0.5" value="0.1" step="0.01">
+          <span id="cloud-warp-speed-value">0.10</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-opacity">Opacity</label>
+          <input type="range" id="cloud-opacity" min="0.0" max="20.0" value="10.0" step="0.1">
+          <span id="cloud-opacity-value">10.0</span>
+        </div>
+        <div class="control-group">
+          <label for="cloud-direction">Direction</label>
+          <input type="range" id="cloud-direction" min="-1.0" max="1.0" value="1.0" step="0.1">
+          <span id="cloud-direction-value">1.0</span>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h4>Sombras</h4>
+        <div class="control-group">
+          <label for="shadow-intensity">Intensity</label>
+          <input type="range" id="shadow-intensity" min="0.0" max="2.0" value="0.5" step="0.05">
+          <span id="shadow-intensity-value">0.50</span>
+        </div>
+        <div class="control-group">
+          <label for="shadow-color-r">Shadow Color R</label>
+          <input type="range" id="shadow-color-r" min="0.0" max="1.0" value="0.35" step="0.01">
+          <span id="shadow-color-r-value">0.35</span>
+        </div>
+        <div class="control-group">
+          <label for="shadow-color-g">Shadow Color G</label>
+          <input type="range" id="shadow-color-g" min="0.0" max="1.0" value="0.35" step="0.01">
+          <span id="shadow-color-g-value">0.35</span>
+        </div>
+        <div class="control-group">
+          <label for="shadow-color-b">Shadow Color B</label>
+          <input type="range" id="shadow-color-b" min="0.0" max="1.0" value="0.45" step="0.01">
+          <span id="shadow-color-b-value">0.45</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+
+
